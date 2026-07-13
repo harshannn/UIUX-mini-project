@@ -4,6 +4,15 @@ import { FormEvent, useMemo, useState } from "react";
 
 type View = "home" | "find" | "offer";
 
+const GITHUB_PAGES_BASE = "/UIUX-mini-project";
+
+function appHref(path: string) {
+  if (typeof window !== "undefined" && window.location.hostname.endsWith("github.io")) {
+    return `${GITHUB_PAGES_BASE}${path}`;
+  }
+  return path;
+}
+
 const rides = [
   { from: "Chennai", to: "Bengaluru", time: "07:30 AM", arrive: "02:00 PM", price: 450, seats: 3, driver: "Arjun Kumar", rating: 4.9, trips: 124, car: "Hyundai Creta", tag: "Top rated", image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=160" },
   { from: "Chennai", to: "Bengaluru", time: "10:15 AM", arrive: "04:45 PM", price: 520, seats: 2, driver: "Meera Nair", rating: 5.0, trips: 89, car: "Tata Nexon", tag: "Women-only", image: "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=160" },
@@ -25,17 +34,17 @@ function Header({ solid = false }: { solid?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <header className={`site-header ${solid ? "header-solid" : ""}`}>
-      <a className="brand-link" href="/" aria-label="RideShare home"><Logo /></a>
+      <a className="brand-link" href={appHref("/")} aria-label="RideShare home"><Logo /></a>
       <nav className={open ? "nav-open" : ""} aria-label="Main navigation">
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#safety">Safety</a>
-        <a href="/#routes">Routes</a>
-        <a href="/#stories">Reviews</a>
-        <a className="safe-link" href="/#women-safety">♥ SafeRide</a>
+        <a href={appHref("/#how-it-works")}>How it works</a>
+        <a href={appHref("/#safety")}>Safety</a>
+        <a href={appHref("/#routes")}>Routes</a>
+        <a href={appHref("/#stories")}>Reviews</a>
+        <a className="safe-link" href={appHref("/#women-safety")}>♥ SafeRide</a>
       </nav>
       <div className="header-actions">
-        <a className="btn btn-ghost" href="/find">Find a ride</a>
-        <a className="btn btn-primary" href="/offer">Offer a ride</a>
+        <a className="btn btn-ghost" href={appHref("/find/")}>Find a ride</a>
+        <a className="btn btn-primary" href={appHref("/offer/")}>Offer a ride</a>
       </div>
       <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open}>☰</button>
     </header>
@@ -45,7 +54,7 @@ function Header({ solid = false }: { solid?: boolean }) {
 function SearchPanel({ compact = false }: { compact?: boolean }) {
   const [from, setFrom] = useState("Chennai");
   const [to, setTo] = useState("Bengaluru");
-  const submit = (e: FormEvent) => { e.preventDefault(); window.location.href = `/find?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`; };
+  const submit = (e: FormEvent) => { e.preventDefault(); window.location.href = appHref(`/find/?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); };
   return (
     <form className={`search-panel ${compact ? "search-compact" : ""}`} onSubmit={submit}>
       <label><span>From</span><span className="input-row"><b className="dot dot-blue" /> <input value={from} onChange={e => setFrom(e.target.value)} aria-label="Leaving from" /></span></label>
@@ -90,7 +99,7 @@ function HomeView() {
             <div className="trust-pill"><span>★</span> Trusted by 50,000+ travelers</div>
             <h1>Share rides.<br /><span>Save more.</span><br />Travel together.</h1>
             <p>Find affordable intercity rides or offer your empty seats to fellow travelers. Better journeys begin together.</p>
-            <div className="hero-actions"><a className="btn btn-primary btn-large" href="/find">Find a ride <span>→</span></a><a className="btn btn-light btn-large" href="/offer">Offer a ride</a></div>
+            <div className="hero-actions"><a className="btn btn-primary btn-large" href={appHref("/find/")}>Find a ride <span>→</span></a><a className="btn btn-light btn-large" href={appHref("/offer/")}>Offer a ride</a></div>
             <div className="hero-stats"><div><b>50K+</b><span>happy travelers</span></div><div><b>200+</b><span>active routes</span></div><div><b>40%</b><span>less emissions</span></div></div>
           </div>
           <div className="hero-visual">
@@ -109,7 +118,7 @@ function HomeView() {
         <section className="section why-section" id="why-us">
           <div className="section-heading"><span className="eyebrow">Why RideShare</span><h2>Designed for better journeys</h2><p>Everything you need to travel with confidence, spend less and leave a lighter footprint.</p></div>
           <div className="feature-grid">
-            {[['₹','Save on every trip','Share travel costs and reduce your expenses by up to 60%.'],['✓','Verified community','Every profile is ID-verified and reviewed for peace of mind.'],['↗','Flexible routes','Choose convenient pickup and drop-off points on your way.'],['♧','Go greener','Fewer cars on the road means lower emissions for everyone.']].map((f,i)=><article className="feature-card" key={f[1]}><div className={`feature-icon icon-${i}`}>{f[0]}</div><h3>{f[1]}</h3><p>{f[2]}</p><a href="/find" aria-label={`Learn more about ${f[1]}`}>Learn more →</a></article>)}
+            {[['₹','Save on every trip','Share travel costs and reduce your expenses by up to 60%.'],['✓','Verified community','Every profile is ID-verified and reviewed for peace of mind.'],['↗','Flexible routes','Choose convenient pickup and drop-off points on your way.'],['♧','Go greener','Fewer cars on the road means lower emissions for everyone.']].map((f,i)=><article className="feature-card" key={f[1]}><div className={`feature-icon icon-${i}`}>{f[0]}</div><h3>{f[1]}</h3><p>{f[2]}</p><a href={appHref("/find/")} aria-label={`Learn more about ${f[1]}`}>Learn more →</a></article>)}
           </div>
         </section>
 
@@ -130,15 +139,15 @@ function HomeView() {
         <section className="section women-section" id="women-safety">
           <div className="women-copy"><span className="eyebrow pink">Women’s safety first</span><h2>Rides made safe<br />for women.</h2><p>SafeRide connects women passengers exclusively with verified women drivers, with privacy and emergency tools built in.</p>
             <div className="women-features"><div><b>♀</b><span><strong>Women drivers only</strong><small>Verified female drivers, every ride.</small></span></div><div><b>◉</b><span><strong>One-tap SOS</strong><small>Instant help from contacts and our team.</small></span></div><div><b>⌁</b><span><strong>Live tracking</strong><small>Keep trusted contacts updated in real time.</small></span></div><div><b>◌</b><span><strong>Masked numbers</strong><small>Your personal contact stays private.</small></span></div></div>
-            <a className="btn btn-pink btn-large" href="/find?women=true">Book a SafeRide <span>→</span></a>
+            <a className="btn btn-pink btn-large" href={appHref("/find/?women=true")}>Book a SafeRide <span>→</span></a>
           </div>
           <div className="women-visual"><div className="pink-orb" /><img src="https://images.pexels.com/photos/1181534/pexels-photo-1181534.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Women traveling safely together" /><div className="safe-mode"><span>SafeRide mode</span><b>ON <i /></b></div><blockquote>“Live tracking gives my family peace of mind on every late shift.”<footer>— Ananya R., Doctor</footer></blockquote></div>
         </section>
 
         <section className="section routes-section" id="routes">
           <div className="section-heading"><span className="eyebrow">Most traveled</span><h2>Popular routes</h2><p>Thousands of verified shared rides connect these cities every week.</p></div>
-          <div className="route-grid">{routes.map((r,i)=><a href="/find" className="route-card" key={r[0]+r[1]}>{i===0&&<mark>Popular</mark>}<div><span><b>{r[0]}</b><small>Pickup</small></span><i>→</i><span><b>{r[1]}</b><small>Destination</small></span></div><footer><span>◷ {r[2]}</span><span>♙ {r[4]}</span><strong>{r[3]}</strong></footer></a>)}</div>
-          <a className="text-link" href="/find">View all routes →</a>
+          <div className="route-grid">{routes.map((r,i)=><a href={appHref("/find/")} className="route-card" key={r[0]+r[1]}>{i===0&&<mark>Popular</mark>}<div><span><b>{r[0]}</b><small>Pickup</small></span><i>→</i><span><b>{r[1]}</b><small>Destination</small></span></div><footer><span>◷ {r[2]}</span><span>♙ {r[4]}</span><strong>{r[3]}</strong></footer></a>)}</div>
+          <a className="text-link" href={appHref("/find/")}>View all routes →</a>
         </section>
 
         <section className="section stories-section" id="stories">
@@ -150,7 +159,7 @@ function HomeView() {
           ].map(s=><article key={s[1]}><div className="stars">★★★★★</div><blockquote>{s[0]}</blockquote><footer><img src={s[3]} alt={s[1]} /><span><b>{s[1]}</b><small>{s[2]}</small></span></footer></article>)}</div>
         </section>
 
-        <section className="cta-section"><span className="eyebrow">Ready to start?</span><h2>Your next journey<br />is better shared.</h2><p>Join 50,000+ travelers saving money and making every trip count.</p><div><a className="btn btn-primary btn-large" href="/find">Find a ride <span>→</span></a><a className="btn btn-light btn-large" href="/offer">Offer a ride</a></div><footer><span>✓ Verified profiles</span><span>✓ Secure payments</span><span>✓ No hidden fees</span></footer></section>
+        <section className="cta-section"><span className="eyebrow">Ready to start?</span><h2>Your next journey<br />is better shared.</h2><p>Join 50,000+ travelers saving money and making every trip count.</p><div><a className="btn btn-primary btn-large" href={appHref("/find/")}>Find a ride <span>→</span></a><a className="btn btn-light btn-large" href={appHref("/offer/")}>Offer a ride</a></div><footer><span>✓ Verified profiles</span><span>✓ Secure payments</span><span>✓ No hidden fees</span></footer></section>
       </main>
       <Footer />
     </div>
@@ -180,7 +189,7 @@ function OfferView() {
 }
 
 function Footer({ compact = false }: { compact?: boolean }) {
-  return <footer className={`footer ${compact ? "footer-compact" : ""}`}><div className="footer-main"><div className="footer-brand"><Logo /><p>Making travel more affordable, safe and sustainable — one shared journey at a time.</p><div className="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Twitter">x</a></div></div><div><h4>Explore</h4><a href="/find">Find a ride</a><a href="/offer">Offer a ride</a><a href="/#how-it-works">How it works</a></div><div><h4>Trust</h4><a href="/#safety">Safety</a><a href="/#women-safety">SafeRide</a><a href="#">Community standards</a></div><div><h4>Support</h4><a href="#">Help center</a><a href="#">Contact us</a><a href="#">Terms & privacy</a></div></div><div className="footer-bottom"><span>© 2026 RideShare. Crafted for South India.</span><span>English · ₹ INR</span></div></footer>;
+  return <footer className={`footer ${compact ? "footer-compact" : ""}`}><div className="footer-main"><div className="footer-brand"><Logo /><p>Making travel more affordable, safe and sustainable — one shared journey at a time.</p><div className="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Twitter">x</a></div></div><div><h4>Explore</h4><a href={appHref("/find/")}>Find a ride</a><a href={appHref("/offer/")}>Offer a ride</a><a href={appHref("/#how-it-works")}>How it works</a></div><div><h4>Trust</h4><a href={appHref("/#safety")}>Safety</a><a href={appHref("/#women-safety")}>SafeRide</a><a href="#">Community standards</a></div><div><h4>Support</h4><a href="#">Help center</a><a href="#">Contact us</a><a href="#">Terms & privacy</a></div></div><div className="footer-bottom"><span>© 2026 RideShare. Crafted for South India.</span><span>English · ₹ INR</span></div></footer>;
 }
 
 export default function RideShareApp({ view }: { view: View }) {
